@@ -17,6 +17,10 @@
 #somBtn .mudo{display:none}
 #somBtn[aria-pressed="false"] .onda{display:none}
 #somBtn[aria-pressed="false"] .mudo{display:inline}
+@media (min-width:720px) and (max-width:1199px){
+  .marca{flex:1 0 calc(100% - 10rem)}
+  .topo-acoes{margin-left:auto}
+}
 @media (max-width:719px){
   .marca{flex-basis:100%;order:-1;margin:0;font-size:.85rem}
   .voltar{order:-2}

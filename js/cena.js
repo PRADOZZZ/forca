@@ -18,11 +18,12 @@
   function mix(a, b, t) { return a + (b - a) * t; }
 
   function Cena(tela, opcoes) {
-    const op = Object.assign({ rotulos: true, regua: true }, opcoes || {});
+    const op = Object.assign({ rotulos: true, regua: true, planeta: false }, opcoes || {});
     const ctx = tela.getContext("2d");
     let acento = op.acento || "#eec55a";
     let escala = 1, css = 1, ox = 0, oy = 0;
     let estado = { partes: [0, 0, 0, 0, 0, 0], x: ROTA[0].x, y: ROTA[0].y, r: ROTA[0].r, esticar: 0, alfa: 1, rastro: 0, corte: 0 };
+    let motor = 0, motorQuadro = null;
     let erros = 0;
     let quadro = null;
     const riscos = [];
@@ -166,8 +167,8 @@
       caminho([[-52, -4], [-34, -12], [-24, -12], [-26, -3]]);
       ctx.fill();
       ctx.fillStyle = acento;
-      ctx.fillRect(80, -24, 4, 8);
-      ctx.fillRect(76, 15, 4, 6);
+      ctx.fillRect(80, -24, 4 + motor * 30, 8);
+      ctx.fillRect(76, 15, 4 + motor * 24, 6);
       ctx.restore();
     }
 
@@ -185,6 +186,31 @@
       ctx.beginPath();
       ctx.moveTo(xg - 10, yg + 30); ctx.lineTo(xn - 70, yn + 30);
       ctx.moveTo(xg + 10, yg + 30); ctx.lineTo(xn + 70, yn + 30);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function planeta() {
+      if (!op.planeta) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(1150, 1170, 860, 0, Math.PI * 2);
+      ctx.fillStyle = "#0d111d";
+      ctx.fill();
+      ctx.clip();
+      ctx.strokeStyle = "#232a3e";
+      ctx.lineWidth = traco(1);
+      [0.18, 0.38, 0.62].forEach(k => {
+        ctx.beginPath();
+        ctx.ellipse(1150, 1170, 860, 860 * k, -0.18, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(1150, 1170, 860, Math.PI * 1.1, Math.PI * 1.6);
+      ctx.strokeStyle = "#5d6886";
+      ctx.lineWidth = traco(1.4);
       ctx.stroke();
       ctx.restore();
     }
@@ -236,6 +262,7 @@
         ctx.restore();
       }
 
+      planeta();
       regua();
       casco();
 
@@ -366,6 +393,18 @@
 
     function cor(hex) { acento = hex; desenhar(); }
 
+    function acelerar(ligar) {
+      cancelAnimationFrame(motorQuadro);
+      const de = motor, para = ligar ? 1 : 0, ini = performance.now();
+      if (calmo.matches) { motor = para; desenhar(); return; }
+      (function passo(agora) {
+        const t = Math.min(1, (agora - ini) / 260);
+        motor = mix(de, para, suave(t));
+        desenhar();
+        if (t < 1) motorQuadro = requestAnimationFrame(passo);
+      })(ini);
+    }
+
     function pose(n, extra) {
       cancelAnimationFrame(quadro);
       erros = Math.min(n, 6);
@@ -378,7 +417,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenhar);
     medir();
 
-    return { ir, entrar, pose, salto, corte, cor, desenhar, get erros() { return erros; } };
+    return { ir, entrar, pose, acelerar, salto, corte, cor, desenhar, get erros() { return erros; } };
   }
 
   window.Cena = Cena;

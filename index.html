@@ -9,11 +9,18 @@
 <link rel="preload" href="fontes/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/inicio.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("forcaAbriu")||sessionStorage.getItem("forcaHiper")==="1")document.documentElement.classList.add("chegando")}catch(e){}</script>
 </head>
 <body>
 <canvas id="ceu" aria-hidden="true"></canvas>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="barra">
+  <p class="ep">Episódio F</p>
+  <button class="musica" id="musicaBtn" type="button" aria-pressed="true" aria-label="Música ligada">
+    <span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span class="rot">Trilha</span>
+  </button>
+</div>
 
 <main id="conteudo">
   <section class="abertura" aria-labelledby="titulo">
@@ -21,7 +28,8 @@
     <canvas class="cena-capa" id="cenaCapa" role="img" aria-label="Desenho de uma torre de captura presa ao casco de uma estação, montada pela metade, e uma pequena nave fugindo dela."></canvas>
     <div class="convite">
       <p>Adivinhe o nome antes que a torre fique pronta. Seis erros e o Império puxa sua nave.</p>
-      <a class="botao" href="jogo.html">Ir para o jogo
+      <p class="recorde" id="recorde" hidden></p>
+      <a class="botao" href="jogo.html" id="irJogo"><span id="irTexto">Ir para o jogo</span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -63,6 +71,8 @@
 <script src="js/ceu.js"></script>
 <script src="js/palavras.js"></script>
 <script src="js/cena.js"></script>
+<script src="js/hiper.js"></script>
+<script src="js/trilha.js"></script>
 <script src="js/inicio.js"></script>
 </body>
 </html>

@@ -1,3 +1,6 @@
+.barra{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--margem) 0}
+.barra .ep{font:700 .75rem/1 var(--f-display);letter-spacing:.22em;text-transform:uppercase;color:var(--texto-2)}
+.recorde{color:var(--texto-2);font-size:var(--t-corpo)!important;margin-top:-.5rem}
 .abertura{
   position:relative;display:grid;
   grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "cena" "convite";
@@ -13,16 +16,19 @@
 .convite p{font-size:var(--t-lead);line-height:1.3}
 
 @media (min-width:900px){
-  .abertura{min-height:100svh;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;grid-template-areas:none;padding-bottom:3rem}
+  .barra{position:absolute;inset:0 0 auto 0}
+  .abertura{min-height:100svh;padding-top:5.5rem;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;grid-template-areas:none;padding-bottom:3rem}
   .cena-capa{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
   .abertura h1{grid-column:1 / 9;grid-row:1;z-index:1;font-size:clamp(5.5rem,12vw,13rem)}
   .convite{grid-column:8 / 13;grid-row:3;z-index:1;align-self:end;justify-self:end}
 }
 
-.js .abertura h1 .linha>span{transform:translateY(105%);animation:sobe var(--d-marca) var(--ease-chega) forwards}
-.js .abertura h1 .linha:nth-child(2)>span{animation-delay:90ms}
-.js .abertura h1 .sub,.js .convite{opacity:0;animation:aparece 700ms var(--ease-chega) 520ms forwards}
-.js .convite{animation-delay:1500ms}
+.js .abertura h1 .linha>span{transform:translateY(105%)}
+.js .abertura h1 .sub,.js .convite{opacity:0}
+.abriu .abertura h1 .linha>span{animation:sobe var(--d-marca) var(--ease-chega) forwards}
+.abriu .abertura h1 .linha:nth-child(2)>span{animation-delay:90ms}
+.abriu .abertura h1 .sub,.abriu .convite{animation:aparece 700ms var(--ease-chega) 520ms forwards}
+.abriu .convite{animation-delay:1500ms}
 @keyframes sobe{to{transform:none}}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -63,4 +69,7 @@
 @media (prefers-reduced-motion: reduce){
   .js .abertura h1 .linha>span{transform:none}
   .js .abertura h1 .sub,.js .convite{opacity:1}
+}
+@media (prefers-reduced-motion: reduce){
+  .abriu .abertura h1 .linha>span,.abriu .abertura h1 .sub,.abriu .convite{animation:none;opacity:1;transform:none}
 }

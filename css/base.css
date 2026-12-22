@@ -87,3 +87,22 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+.hiper{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.hiper[hidden]{display:none}
+html.chegando body::after{content:"";position:fixed;inset:0;z-index:89;background:#07080d}
+
+.musica{
+  display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 .9rem;background:transparent;border:1px solid var(--linha-2);cursor:pointer;
+  font:600 .85rem/1 var(--f-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--texto-2);
+  transition:border-color var(--d-ui) var(--ease-troca),color var(--d-ui) var(--ease-troca)
+}
+.musica:hover{border-color:var(--acento);color:var(--texto)}
+.musica .barras{display:flex;align-items:flex-end;gap:2px;height:12px}
+.musica .barras i{width:3px;background:currentColor;height:4px;transition:height var(--d-painel) var(--ease-chega)}
+.musica.ligada{color:var(--texto)}
+.musica.ligada .barras i{background:var(--acento)}
+.musica.ligada .barras i:nth-child(1){height:7px}
+.musica.ligada .barras i:nth-child(2){height:12px}
+.musica.ligada .barras i:nth-child(3){height:9px}
+.musica[aria-pressed="false"] .barras i{height:2px}

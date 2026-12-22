@@ -470,9 +470,24 @@
     $("pularLetreiro").focus();
   }
 
+  const trilha = window.Trilha("assets/tema-principal.mp3", $("musicaBtn"));
+  $("voltar").addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    clearInterval(rodada.relogio);
+    window.Hiper.sair("index.html", () => trilha.baixar(900));
+  });
+
   aplicarTema(salvo.currentTheme, false);
   aplicarSom();
   pintarRegistro();
   atualizar();
-  comecar();
+  if (window.Hiper.veioDoSalto() && !calmo) {
+    window.Hiper.chegar();
+    document.documentElement.classList.remove("chegando");
+    setTimeout(comecar, 900);
+  } else {
+    document.documentElement.classList.remove("chegando");
+    comecar();
+  }
 })();
